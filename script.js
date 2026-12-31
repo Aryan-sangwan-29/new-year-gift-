@@ -7,26 +7,37 @@ const startBtn = document.getElementById("startBtn");
 const againBtn = document.getElementById("againBtn");
 
 const countdown = document.getElementById("countdown");
-const progressBar = document.getElementById("progressBar");
-const statusText = document.getElementById("statusText");
 
 let alertTimer = null;
 let blackTimer = null;
 let audioContext = null;
-let soundTimers = [];
+let sirenInterval = null;
 
 function showScreen(screen) {
-    home.classList.remove("active");
-    alertScreen.classList.remove("active");
-    blackScreen.classList.remove("active");
-    revealScreen.classList.remove("active");
+    [home, alertScreen, blackScreen, revealScreen].forEach(item => {
+        item.classList.remove("active");
+    });
 
     screen.classList.add("active");
 }
 
+function enterFullscreen() {
+    const element = document.documentElement;
+
+    if (element.requestFullscreen) {
+        element.requestFullscreen().catch(error => {
+            console.log("Fullscreen unavailable:", error);
+        });
+    } else if (element.webkitRequestFullscreen) {
+        element.webkitRequestFullscreen();
+    }
+}
+
 function stopSound() {
-    soundTimers.forEach(timer => clearInterval(timer));
-    soundTimers = [];
+    if (sirenInterval) {
+        clearInterval(sirenInterval);
+        sirenInterval = null;
+    }
 
     if (audioContext) {
         audioContext.close().catch(() => {});
@@ -34,7 +45,7 @@ function stopSound() {
     }
 }
 
-function playRadarSound() {
+function playSiren() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
 
     if (!AudioContext) return;
@@ -42,52 +53,12 @@ function playRadarSound() {
     audioContext = new AudioContext();
 
     const master = audioContext.createGain();
-    master.gain.value = 0.65;
+
+    master.gain.value = 0.55;
     master.connect(audioContext.destination);
 
-    const startTime = audioContext.currentTime;
-
-    const rumble = audioContext.createOscillator();
-    const rumbleGain = audioContext.createGain();
-
-    rumble.type = "sawtooth";
-    rumble.frequency.value = 48;
-    rumbleGain.gain.value = 0.035;
-
-    rumble.connect(rumbleGain);
-    rumbleGain.connect(master);
-    rumble.start();
-
-    function radarPing() {
-        if (!audioContext) return;
-
-        const now = audioContext.currentTime;
-
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-
-        oscillator.type = "sine";
-        oscillator.frequency.setValueAtTime(1000, now);
-        oscillator.frequency.exponentialRampToValueAtTime(380, now + 0.35);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.3, now + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
-
-        oscillator.connect(gain);
-        gain.connect(master);
-
-        oscillator.start(now);
-        oscillator.stop(now + 0.42);
-    }
-
-    radarPing();
-
-    const radarInterval = setInterval(radarPing, 1200);
-    soundTimers.push(radarInterval);
-
-    function playHooter() {
-        if (!audioContext) return;
+    function sirenPulse() {
+        if (!audioContext || audioContext.state === "closed") return;
 
         const now = audioContext.currentTime;
 
@@ -95,46 +66,39 @@ function playRadarSound() {
         const gain = audioContext.createGain();
 
         oscillator.type = "sawtooth";
-        oscillator.frequency.setValueAtTime(420, now);
-        oscillator.frequency.linearRampToValueAtTime(850, now + 0.7);
-        oscillator.frequency.linearRampToValueAtTime(420, now + 1.4);
+
+        oscillator.frequency.setValueAtTime(520, now);
+        oscillator.frequency.linearRampToValueAtTime(950, now + 0.8);
+        oscillator.frequency.linearRampToValueAtTime(520, now + 1.6);
 
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.22, now + 0.15);
-        gain.gain.setValueAtTime(0.22, now + 1.1);
-        gain.gain.linearRampToValueAtTime(0.0001, now + 1.5);
+        gain.gain.linearRampToValueAtTime(0.25, now + 0.15);
+        gain.gain.setValueAtTime(0.25, now + 1.2);
+        gain.gain.linearRampToValueAtTime(0.0001, now + 1.6);
 
         oscillator.connect(gain);
         gain.connect(master);
 
         oscillator.start(now);
-        oscillator.stop(now + 1.55);
+        oscillator.stop(now + 1.65);
     }
 
-    const hooterTimer = setTimeout(() => {
-        if (!audioContext) return;
+    sirenPulse();
 
-        playHooter();
-
-        const repeatHooter = setInterval(playHooter, 1600);
-        soundTimers.push(repeatHooter);
-    }, 15000);
-
-    soundTimers.push(hooterTimer);
-
-    return startTime;
+    sirenInterval = setInterval(sirenPulse, 1700);
 }
 
 function startPrank() {
+    enterFullscreen();
+
     showScreen(alertScreen);
 
-    let seconds = 20;
+    let seconds = 10;
 
     countdown.textContent = seconds;
-    progressBar.style.width = "0%";
-    statusText.textContent = "Scanning device...";
 
-    playRadarSound();
+    stopSound();
+    playSiren();
 
     clearInterval(alertTimer);
     clearTimeout(blackTimer);
@@ -143,22 +107,11 @@ function startPrank() {
         seconds--;
 
         countdown.textContent = seconds;
-        progressBar.style.width = ((20 - seconds) / 20) * 100 + "%";
-
-        if (seconds === 15) {
-            statusText.textContent = "Checking device security...";
-        }
-
-        if (seconds === 10) {
-            statusText.textContent = "Checking simulated account details...";
-        }
-
-        if (seconds === 5) {
-            statusText.textContent = "Final security check...";
-        }
 
         if (seconds <= 0) {
             clearInterval(alertTimer);
+            alertTimer = null;
+
             startBlackScreen();
         }
     }, 1000);
@@ -170,10 +123,10 @@ function startBlackScreen() {
     showScreen(blackScreen);
 
     blackScreen.style.background = "#000";
-    blackScreen.style.cursor = "default";
 
     blackTimer = setTimeout(() => {
         showScreen(revealScreen);
+        blackTimer = null;
     }, 20000);
 }
 
@@ -182,11 +135,13 @@ startBtn.addEventListener("click", startPrank);
 againBtn.addEventListener("click", () => {
     clearInterval(alertTimer);
     clearTimeout(blackTimer);
+
+    alertTimer = null;
+    blackTimer = null;
+
     stopSound();
 
     showScreen(home);
 });
 
-window.addEventListener("pagehide", () => {
-    stopSound();
-});
+window.addEventListener("pagehide", stopSound);

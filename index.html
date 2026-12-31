@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#050505">
-    <title>Your New Year Gift</title>
+    <meta name="theme-color" content="#000000">
+    <title>New Year Surprise</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,58 +20,69 @@
         </section>
 
         <section id="alertScreen" class="screen">
-            <div class="alert-top">⚠ SECURITY WARNING ⚠</div>
 
-            <div class="radar">
-                <div class="radar-line"></div>
-                <div class="radar-dot"></div>
-                <div class="radar-ring"></div>
-            </div>
+            <div class="alert-top">⚠ SECURITY ALERT ⚠</div>
 
-            <h1 class="danger-title">DEVICE SCAN IN PROGRESS</h1>
-            <p class="warning">UNAUTHORIZED ACCESS DETECTED</p>
+            <div class="alert-icon">!</div>
+
+            <h1 class="danger-title">SECURITY BREACH DETECTED</h1>
+            <h2 class="breach-title">DEVICE COMPROMISED</h2>
 
             <div class="info-box">
+
                 <div class="info-row">
                     <span>PHONE NUMBER</span>
                     <strong>+91 98XXXXXXXX</strong>
                 </div>
+
                 <div class="info-row">
                     <span>BANK ACCOUNT</span>
                     <strong>4827XXXXXXXXXXXX</strong>
                 </div>
+
+                <div class="info-row">
+                    <span>LOCATION</span>
+                    <strong>LOCATION ACCESS SIMULATED</strong>
+                </div>
+
                 <div class="info-row">
                     <span>DEVICE STATUS</span>
-                    <strong class="red">UNDER SCAN</strong>
+                    <strong class="red">COMPROMISED</strong>
                 </div>
+
                 <div class="info-row">
                     <span>SECURITY STATUS</span>
-                    <strong class="red">SIMULATED ALERT</strong>
+                    <strong class="red">SIMULATED SECURITY ALERT</strong>
                 </div>
+
             </div>
 
-            <div class="progress-box">
-                <div class="progress-track">
-                    <div id="progressBar"></div>
-                </div>
-                <p id="statusText">Scanning device...</p>
-                <h2 id="countdown">20</h2>
-            </div>
+            <p class="alert-message">UNAUTHORIZED ACCESS DETECTED</p>
+
+            <h2 id="countdown">10</h2>
+
         </section>
 
         <section id="blackScreen" class="screen black-screen"></section>
 
         <section id="revealScreen" class="screen">
+
             <div class="reveal-gift">🎉</div>
+
             <p class="small-text">SURPRISE!</p>
+
             <h1 class="happy">HAPPY NEW YEAR!</h1>
+
             <p class="description">
                 Bhai, relax! 😂
                 <br>
                 Kuch hack nahi hua.
             </p>
+
             <h2 class="prank">YOU JUST GOT PRANKED!</h2>
+
             <button id="againBtn">PLAY AGAIN</button>
+
         </section>
 
     </main>
