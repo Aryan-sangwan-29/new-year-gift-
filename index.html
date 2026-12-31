@@ -1,48 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b14">
-  <title>Your New Year Gift</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+    <title>Your New Year Gift</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <section class="screen gift-screen" id="giftScreen">
-      <div class="sparkle">✦</div>
-      <p class="eyebrow">A LITTLE NEW YEAR SURPRISE</p>
-      <h1>Your gift<br><span>is waiting.</span></h1>
-      <p class="intro">A special surprise has arrived just for you.</p>
-      <button id="giftButton" type="button">TAP FOR YOUR GIFT <span>↗</span></button>
-      <p class="small-note">Tap to open your surprise</p>
-    </section>
 
-    <section class="screen alert-screen hidden" id="alertScreen" aria-live="assertive">
-      <div class="alert-top"><span class="pulse-dot"></span> SIMULATED SECURITY ALERT</div>
-      <div class="warning-icon">!</div>
-      <p class="eyebrow red">SYSTEM WARNING</p>
-      <h2>YOUR PHONE<br>IS <span>HACKED!</span></h2>
-      <div class="data-panel">
-        <div><span>PHONE NUMBER</span><strong>XXXXXXXXXX</strong></div>
-        <div><span>BANK ACCOUNT</span><strong>XXXXXXXXXXXXXXXX</strong></div>
-      </div>
-      <p class="fake-label">THIS IS A FICTIONAL PRANK SCREEN</p>
-      <div class="countdown" id="countdown">10</div>
-      <p class="seconds-label">SECONDS REMAINING</p>
-    </section>
+    <main class="container">
 
-    <section class="screen black-screen hidden" id="blackScreen" aria-label="Black screen"></section>
+        <section id="home" class="screen active">
+            <div class="gift">🎁</div>
+            <p class="small-text">A SPECIAL SURPRISE FOR YOU</p>
+            <h1>Your New Year Gift</h1>
+            <p class="description">Something unexpected is waiting for you...</p>
+            <button id="startBtn">TAP TO OPEN YOUR GIFT</button>
+        </section>
 
-    <section class="screen reveal-screen hidden" id="revealScreen">
-      <div class="confetti-mark">✦ ✧ ✦</div>
-      <p class="eyebrow">NEW YEAR SURPRISE</p>
-      <h2>HAPPY NEW<br><span>YEAR!</span></h2>
-      <p class="reveal-copy">😂 YOU GOT PRANKED!</p>
-      <p class="safe-copy">Relax — your phone and bank account are completely safe. Nothing was accessed or changed.</p>
-      <button class="again-button" id="againButton" type="button">PLAY AGAIN</button>
-    </section>
-  </main>
-  <script src="script.js"></script>
+        <section id="alertScreen" class="screen">
+            <div class="alert-top">⚠ SECURITY WARNING ⚠</div>
+
+            <div class="radar">
+                <div class="radar-line"></div>
+                <div class="radar-dot"></div>
+                <div class="radar-ring"></div>
+            </div>
+
+            <h1 class="danger-title">DEVICE SCAN IN PROGRESS</h1>
+            <p class="warning">UNAUTHORIZED ACCESS DETECTED</p>
+
+            <div class="info-box">
+                <div class="info-row">
+                    <span>PHONE NUMBER</span>
+                    <strong>+91 98XXXXXXXX</strong>
+                </div>
+                <div class="info-row">
+                    <span>BANK ACCOUNT</span>
+                    <strong>4827XXXXXXXXXXXX</strong>
+                </div>
+                <div class="info-row">
+                    <span>DEVICE STATUS</span>
+                    <strong class="red">UNDER SCAN</strong>
+                </div>
+                <div class="info-row">
+                    <span>SECURITY STATUS</span>
+                    <strong class="red">SIMULATED ALERT</strong>
+                </div>
+            </div>
+
+            <div class="progress-box">
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+                <p id="statusText">Scanning device...</p>
+                <h2 id="countdown">20</h2>
+            </div>
+        </section>
+
+        <section id="blackScreen" class="screen black-screen"></section>
+
+        <section id="revealScreen" class="screen">
+            <div class="reveal-gift">🎉</div>
+            <p class="small-text">SURPRISE!</p>
+            <h1 class="happy">HAPPY NEW YEAR!</h1>
+            <p class="description">
+                Bhai, relax! 😂
+                <br>
+                Kuch hack nahi hua.
+            </p>
+            <h2 class="prank">YOU JUST GOT PRANKED!</h2>
+            <button id="againBtn">PLAY AGAIN</button>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
