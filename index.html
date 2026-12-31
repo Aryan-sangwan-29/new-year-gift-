@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <title>Your New Year Gift</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="screen gift-screen" id="giftScreen">
+      <div class="sparkle">✦</div>
+      <p class="eyebrow">A LITTLE NEW YEAR SURPRISE</p>
+      <h1>Your gift<br><span>is waiting.</span></h1>
+      <p class="intro">A special surprise has arrived just for you.</p>
+      <button id="giftButton" type="button">TAP FOR YOUR GIFT <span>↗</span></button>
+      <p class="small-note">Tap to open your surprise</p>
+    </section>
+
+    <section class="screen alert-screen hidden" id="alertScreen" aria-live="assertive">
+      <div class="alert-top"><span class="pulse-dot"></span> SIMULATED SECURITY ALERT</div>
+      <div class="warning-icon">!</div>
+      <p class="eyebrow red">SYSTEM WARNING</p>
+      <h2>YOUR PHONE<br>IS <span>HACKED!</span></h2>
+      <div class="data-panel">
+        <div><span>PHONE NUMBER</span><strong>XXXXXXXXXX</strong></div>
+        <div><span>BANK ACCOUNT</span><strong>XXXXXXXXXXXXXXXX</strong></div>
+      </div>
+      <p class="fake-label">THIS IS A FICTIONAL PRANK SCREEN</p>
+      <div class="countdown" id="countdown">10</div>
+      <p class="seconds-label">SECONDS REMAINING</p>
+    </section>
+
+    <section class="screen black-screen hidden" id="blackScreen" aria-label="Black screen"></section>
+
+    <section class="screen reveal-screen hidden" id="revealScreen">
+      <div class="confetti-mark">✦ ✧ ✦</div>
+      <p class="eyebrow">NEW YEAR SURPRISE</p>
+      <h2>HAPPY NEW<br><span>YEAR!</span></h2>
+      <p class="reveal-copy">😂 YOU GOT PRANKED!</p>
+      <p class="safe-copy">Relax — your phone and bank account are completely safe. Nothing was accessed or changed.</p>
+      <button class="again-button" id="againButton" type="button">PLAY AGAIN</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
